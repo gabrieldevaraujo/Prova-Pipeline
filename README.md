@@ -22,15 +22,63 @@ resultados/
 
 ## Como rodar
 
-Precisa do [Tesseract](https://github.com/UB-Mannheim/tesseract/wiki) instalado (no Windows o script procura em `C:\Program Files\Tesseract-OCR`).
+### 1. Pré-requisitos
+
+- **Python 3.10 ou mais novo** (testado no 3.14)
+- **Git**
+- **Tesseract OCR** — é um programa separado, não vem pelo `pip`:
+  - **Windows:** baixar o instalador em https://github.com/UB-Mannheim/tesseract/wiki ou rodar
+    ```
+    winget install UB-Mannheim.TesseractOCR
+    ```
+    Pode deixar o caminho padrão (`C:\Program Files\Tesseract-OCR`), o script já procura lá.
+  - **Linux (Ubuntu/Debian):** `sudo apt install tesseract-ocr`
+  - **Mac:** `brew install tesseract`
+
+  Para conferir: `tesseract --version` (no Windows, se não reconhecer o comando, tudo bem, o script usa o caminho padrão).
+
+### 2. Baixar o projeto
 
 ```bash
-pip install -r requirements.txt
-python src/extrair_placas.py      # opcional, só pra ver as etapas
-python src/pipeline_tesseract.py
-python src/pipeline_easyocr.py    # na primeira vez baixa o modelo
-python src/comparar.py
+git clone https://github.com/gabrieldevaraujo/Prova-Pipeline.git
+cd Prova-Pipeline
 ```
+
+### 3. Criar o ambiente virtual e instalar as dependências
+
+O `.venv` não vai no repositório (tem mais de 1 GB e só funciona na máquina onde foi criado), então ele é criado na hora:
+
+**Windows (PowerShell ou CMD):**
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**Linux / Mac:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+> O EasyOCR instala o PyTorch junto, então a instalação demora alguns minutos.
+> Se o PowerShell bloquear o `activate`, rode antes: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+### 4. Rodar
+
+Sempre a partir da pasta raiz do projeto, com o ambiente ativado:
+
+```bash
+python src/extrair_placas.py       # salva as imagens de cada etapa em resultados/placas/
+python src/pipeline_tesseract.py   # gera resultados/tesseract/*.txt
+python src/pipeline_easyocr.py     # gera resultados/easyocr/*.txt
+python src/comparar.py             # gera resultados/comparacao.txt
+```
+
+- Na primeira execução o EasyOCR **baixa o modelo** (~100 MB), precisa de internet.
+- O EasyOCR roda em CPU, leva uns minutos para as 20 imagens. Avisos (`Warning`) do PyTorch podem aparecer e podem ser ignorados.
+- Os `.txt` de resultado já estão no repositório; rodar de novo só sobrescreve com os mesmos resultados.
 
 ## Pipeline
 
