@@ -1,0 +1,31 @@
+=== Placa a placa (texto corrigido) ===
+imagem   gabarito  tesseract  easyocr   
+1.JPG    IFA1T95   IFA1T95  * IFA1T95  *
+2.JPG    NEV1C08   NEV2C08    NEV1C08  *
+3.JPG    IYZ2Z18   LYZ2Z18    IVZ2Z18   
+4.JPG    QOW9N47   QOW9N47  * QOW9N47  *
+5.JPG    USQ0T32   USQ6O73    USQ0T32  *
+6.JPG    TYL3X75   TYL3X75  * TYL3X75  *
+7.JPG    GXQ2J95   GXQ2I95    GXQ2J95  *
+8.JPG    XHY6U29   XHY6U29  * XHY6U29  *
+9.JPG    AOA4J16   AQA4J16    AOA4J16  *
+10.JPG   PDU7G22   PBU7E22    PDU7G22  *
+11.JPG   MNL3U98   MNL5U98    MNL3U98  *
+12.JPG   JET7G88   JET7G88  * JET7G88  *
+13.JPG   ABP8Q89   ABP5Q39    ABP8O89   
+14.JPG   PHI8H00   PHL8H66    PHI8H00  *
+15.JPG   THY7E19   THY7E19  * THY2E19   
+16.JPG   UHK5O55   UHK5O55  * UHK5O55  *
+17.JPG   NZQ3M77   NZQ3M77  * NZQ3M77  *
+18.JPG   XDA5E50   XDA5E56    XDA5E50  *
+19.JPG   ESI4I93   ESI4I93  * ESI4I93  *
+20.JPG   TGG1D44   TGG1D46    TGG1D44  *
+(* = placa inteira correta)
+
+=== Resumo ===
+tesseract: placas certas (bruto) 6/20 | placas certas (corrigido) 9/20 | caracteres certos 122/140 (87.1%)
+easyocr: placas certas (bruto) 8/20 | placas certas (corrigido) 17/20 | caracteres certos 137/140 (97.9%)
+
+=== Acertos por pre-processamento (placas certas apos correcao) ===
+tesseract: otsu=5, adaptativo=2, clahe_otsu=7, sem_sombra=8, cinza=4
+easyocr: otsu=11, adaptativo=8, clahe_otsu=14, sem_sombra=11, cinza=15
